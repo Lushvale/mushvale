@@ -1,18 +1,7 @@
-# Mushvale
+# Tauri + Vue + TypeScript
 
-I loved DuckClient for connecting to my favorite MUD. I prefer my client without all kinds of noise and bullshit, I just wanna chat. Fuck maps, fuck all that extra stuff.
-Unfortunately, I need to migrate away from it though because DuckClient is too outdated to connect via TLS, wihch the MUD is set to require soon. RIP.
+This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
 
-This is the current bare minimum to connect to a MUD and see it has a working console window for it.
+## Recommended IDE Setup
 
-## Installation
-
-1. Clone this repo
-1. Copy `.env.sample` to `.env` and modify its properties
-1. Run `cargo run` from the folder
-
-That might work. I don't know. I haven't tested yet.
-
-## AI disclosure
-
-I chat with Claude for code help because I am really, _really_ raw on Rust. I do not allow Claude to run amok. I do not want to vibecode.
+- [VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
