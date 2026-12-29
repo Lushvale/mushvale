@@ -1909,7 +1909,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mushvale-tauri"
+name = "mushvale"
 version = "0.1.0"
 dependencies = [
  "serde",

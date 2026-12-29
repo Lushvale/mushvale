@@ -1,0 +1,145 @@
+html, body {
+    background: black;
+    color: white;
+    font-family: "Cascadia-Code", monospace;
+    margin:0;
+    padding:0;
+    height: 100vh;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #333;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.grow {
+    flex-grow: 1;
+}
+
+form.login {
+    place-self: center;
+    margin: auto;
+    max-width: 24em;
+
+    display: flex;
+    flex-flow: column;
+    gap: 1em;
+
+    fieldset {
+        border: 1px solid currentColor;
+        display: flex;
+        flex-flow: row;
+        justify-content: space-between;
+        gap: 1em;
+        padding: .75em 1em 1em;
+    }
+
+    label {
+        display: flex;
+        flex-flow: column;
+        align-items: start;
+        font-size: .9rem;
+        background-color: #333;
+        height: 1.3rem;
+        position: relative;
+
+        .description {
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            background-color: white;
+            color: black;
+            padding: .1rem;
+            font-size: .7rem;
+        }
+        
+        &.disabled .description {
+            background-color: #777;
+        }
+
+        &.checkbox {
+            flex-flow: row;
+            justify-content: start;
+            align-items: start;
+            gap: 1em;
+        }
+    }
+
+    input {
+        color: white;
+        height: 1.8em;
+        min-width: 1em;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        border: 1px solid currentColor;
+        background-color: rgba(0,0,0,.5);
+        padding: .5em;
+        
+        &:focus {
+            outline: max(2px, 0.15em) solid currentColor;
+            outline-offset: max(2px, 0.15em);
+        }
+        &:disabled {
+            color: #777;
+            border: 1px solid #777;
+            background-color: rgba(0,0,0,.25);
+        }
+
+        &[type=submit] {
+            border: none;
+            background: white;
+            color: contrast-color(currentColor);
+            height: 2em;
+        }
+
+        &[type=checkbox] {
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+
+            font: inherit;
+            color: currentColor;
+            width: 1.15em;
+            height: 1.15em;
+            border: 0.15em solid currentColor;
+            transform: translateY(-0.075em);
+
+            display: grid;
+                place-content: center;
+            }
+
+            &::before {
+                content: "";
+                width: 0.65em;
+                height: 0.65em;
+                clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+                transform: scale(0);
+                transform-origin: bottom left;
+                transition: 120ms transform ease-in-out;
+                box-shadow: inset 1em 1em var(--form-control-color);
+                /* Windows High Contrast Mode */
+                background-color: white;
+            }
+
+            &:checked::before {
+                transform: scale(1);
+            }
+
+            &:disabled {
+                --form-control-color: var(--form-control-disabled);
+
+                color: var(--form-control-disabled);
+                cursor: not-allowed;
+            }
+    }
+}

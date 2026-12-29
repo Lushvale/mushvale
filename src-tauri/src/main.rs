@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    mushvale_tauri_lib::run()
+    mushvale_lib::run()
 }
